@@ -1,6 +1,6 @@
 package cn.leomc.teamprojecte;
 
-import net.minecraftforge.eventbus.api.Event;
+import net.neoforged.neoforge.eventbus.api.Event;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.UUID;
