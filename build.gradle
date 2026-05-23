@@ -10,7 +10,7 @@ buildscript {
 }
 
 plugins {
-    id 'net.neoforged.gradle' version '[6.0.18,6.2)'
+    id 'net.neoforged.gradle.userdev' version '7.0.165'
     id 'org.spongepowered.mixin' version '0.7.+'
     id 'org.parchmentmc.librarian.forgegradle' version '1.+'
 }
@@ -20,7 +20,7 @@ version = '1.1.4'
 
 java {
     archivesBaseName = "teamprojecte-${mc_version}"
-    toolchain.languageVersion = JavaLanguageVersion.of(17)
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
 }
 
 minecraft {
@@ -37,7 +37,7 @@ minecraft {
     //
     // Use non-default mappings at your own risk. They may not always work.
     // Simply re-run your setup task after changing the mappings to update your workspace.
-    mappings channel: 'parchment', version: '2023.09.03-1.20.1'
+    mappings channel: 'parchment', version: '2024.11.17-1.21'
 
     // accessTransformer = file('src/main/resources/META-INF/accesstransformer.cfg')
 
@@ -52,16 +52,16 @@ minecraft {
             // "SCAN": For mods scan.
             // "REGISTRIES": For firing of registry events.
             // "REGISTRYDUMP": For getting the contents of all registries.
-            property 'forge.logging.markers', 'REGISTRIES'
+            property 'neoforge.logging.markers', 'REGISTRIES'
 
 
             // Recommended logging level for the console
             // You can set various levels here.
             // Please read: https://stackoverflow.com/questions/2031163/when-to-use-the-different-log-levels
-            property 'forge.logging.console.level', 'debug'
+            property 'neoforge.logging.console.level', 'debug'
 
             // Comma-separated list of namespaces to load gametests from. Empty = all namespaces.
-            property 'forge.enabledGameTestNamespaces', 'teamprojecte'
+            property 'neoforge.enabledGameTestNamespaces', 'teamprojecte'
 
             mods {
                 teamprojecte {
@@ -73,11 +73,11 @@ minecraft {
         server {
             workingDirectory project.file('run')
 
-            property 'forge.logging.markers', 'REGISTRIES'
+            property 'neoforge.logging.markers', 'REGISTRIES'
 
-            property 'forge.logging.console.level', 'debug'
+            property 'neoforge.logging.console.level', 'debug'
 
-            property 'forge.enabledGameTestNamespaces', 'teamprojecte'
+            property 'neoforge.enabledGameTestNamespaces', 'teamprojecte'
 
             mods {
                 teamprojecte {
@@ -92,11 +92,11 @@ minecraft {
         gameTestServer {
             workingDirectory project.file('run')
 
-            property 'forge.logging.markers', 'REGISTRIES'
+            property 'neoforge.logging.markers', 'REGISTRIES'
 
-            property 'forge.logging.console.level', 'debug'
+            property 'neoforge.logging.console.level', 'debug'
 
-            property 'forge.enabledGameTestNamespaces', 'teamprojecte'
+            property 'neoforge.enabledGameTestNamespaces', 'teamprojecte'
 
             mods {
                 teamprojecte {
@@ -108,9 +108,9 @@ minecraft {
         data {
             workingDirectory project.file('run')
 
-            property 'forge.logging.markers', 'REGISTRIES'
+            property 'neoforge.logging.markers', 'REGISTRIES'
 
-            property 'forge.logging.console.level', 'debug'
+            property 'neoforge.logging.console.level', 'debug'
 
             // Specify the modid for data generation, where to output the resulting resource, and where to look for existing resources.
             args '--mod', 'teamprojecte', '--all', '--output', file('src/generated/resources/'), '--existing', file('src/main/resources/')
@@ -144,9 +144,9 @@ repositories {
 
 dependencies {
     // Specify the version of Minecraft to use. If this is any group other than 'net.minecraft' it is assumed
-    // that the dep is a ForgeGradle 'patcher' dependency, and its patches will be applied.
+    // that the dep is a NeoForgeGradle 'patcher' dependency, and its patches will be applied.
     // The userdev artifact is a special name and will get all sorts of transformations applied to it.
-    minecraft "net.neoforged:forge:${mc_version}-${forge_version}"
+    implementation "net.neoforged:forge:${mc_version}-${neoforge_version}"
 
     implementation fg.deobf('curse.maven:projecte-226410:4860859')
     //runtimeOnly fg.deobf('curse.maven:projectex-579177:4099773')
@@ -169,7 +169,8 @@ jar {
     }
 }
 
-jar.finalizedBy('reobfJar')
+// NeoForge doesn't require reobfJar task in newer versions
+// jar.finalizedBy('reobfJar')
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation

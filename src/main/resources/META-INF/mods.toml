@@ -1,5 +1,5 @@
 modLoader = "javafml"
-loaderVersion = "[47,)"
+loaderVersion = "[1,)"
 license = "GNU GPL 3.0"
 issueTrackerURL="https://github.com/yzl210/TeamProjectE/issues"
 [[mods]]
@@ -13,15 +13,15 @@ description = '''
 ProjectE knowledge and EMC syncing!
 '''
 [[dependencies.teamprojecte]]
-modId = "forge"
+modId = "neoforge"
 mandatory = true
-versionRange = "[47,)"
+versionRange = "[21.1.65,)"
 ordering = "NONE"
 side = "BOTH"
 [[dependencies.teamprojecte]]
 modId = "minecraft"
 mandatory = true
-versionRange = "[1.20.1]"
+versionRange = "[1.21.1]"
 ordering = "NONE"
 side = "BOTH"
 [[dependencies.teamprojecte]]
